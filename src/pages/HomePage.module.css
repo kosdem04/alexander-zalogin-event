@@ -180,6 +180,10 @@
   gap: 14px;
 }
 
+.logosGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
 .resultsList {
   display: grid;
   grid-template-columns: 1fr;
@@ -399,11 +403,14 @@
 
 .logoItem {
   min-height: 84px;
+  padding-inline: 10px;
   display: grid;
   place-items: center;
   font-weight: 900;
   letter-spacing: 0.1em;
+  text-align: center;
   text-transform: uppercase;
+  overflow-wrap: anywhere;
   color: var(--accent-strong);
   box-shadow: none;
 }
@@ -652,7 +659,6 @@
   }
 
   .pointsGrid,
-  .logosGrid,
   .showreelGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -700,7 +706,7 @@
   }
 
   .logosGrid {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(7, minmax(0, 1fr));
   }
 
   .reviewsGrid {
