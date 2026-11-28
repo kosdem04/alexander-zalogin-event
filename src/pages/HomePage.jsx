@@ -25,38 +25,39 @@ const aboutPoints = [
 ];
 
 const verticalVideos = [
-  { title: "Визитка", src: "https://s3.twcstorage.ru/707f08c3-950c-4237-807b-4b7b9b3a486e/%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%97%D0%B0%D0%BB%D0%BE%D0%B3%D0%B8%D0%BD%20%D0%9D%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%92%D0%B8%D0%B7%D0%B8%D1%82%D0%BA%D0%B0.mp4" },
+  { title: "Первый ролик Reels / Shorts", src: "https://s3.twcstorage.ru/707f08c3-950c-4237-807b-4b7b9b3a486e/28-11-2026.mp4" },
   { title: "Юбилей", src: "https://s3.twcstorage.ru/707f08c3-950c-4237-807b-4b7b9b3a486e/%D0%9C%D0%B0%D1%8F%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9.mp4" },
   { title: "Свадьба 09.09.2026", src: "https://s3.twcstorage.ru/707f08c3-950c-4237-807b-4b7b9b3a486e/09-09-2026.mp4" },
   { title: "Корпоратив", src: "https://s3.twcstorage.ru/707f08c3-950c-4237-807b-4b7b9b3a486e/%D0%9F%D1%80%D0%BE%D0%BC%D0%BE%20%D1%81%D1%82%D0%B8%D0%BB%D1%8F%D0%B3%D0%B8.mp4" },
-  { title: "Свадьба 27.07.2026", src: "https://s3.twcstorage.ru/707f08c3-950c-4237-807b-4b7b9b3a486e/%D1%81%D0%B2%D0%B0%D0%B4%D1%8C%D0%B1%D0%B0%2027-07-2026.mp4" },
 ];
 
-const showreels = [
-  { title: "Шоурил 2026", src: "https://s3.twcstorage.ru/707f08c3-950c-4237-807b-4b7b9b3a486e/%D1%81%D0%B2%D0%B0%D0%B4%D0%B5%D0%B1%D0%BD%D0%BE%D0%B5%20%D0%BF%D1%80%D0%BE%D0%BC%D0%BE.mp4" },
-];
+const introVideoSrc = "https://s3.twcstorage.ru/707f08c3-950c-4237-807b-4b7b9b3a486e/%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%20%D0%97%D0%B0%D0%BB%D0%BE%D0%B3%D0%B8%D0%BD%20%D0%9D%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%92%D0%B8%D0%B7%D0%B8%D1%82%D0%BA%D0%B0.mp4";
 
 const photos = [
+  { src: "/gallery/host-among-guests.jpg", alt: "Александр с микрофоном среди гостей", width: 1440, height: 960, className: "center" },
+  { src: "/gallery/host-with-newlyweds.jpg", alt: "Александр и молодожёны позируют у свадебной фотозоны", width: 1440, height: 960, className: "center" },
+  { src: "/gallery/event-raffle.jpg", alt: "Гостья реагирует на объявление результатов розыгрыша", width: 1440, height: 960, className: "center" },
+  { src: "/gallery/smiling-host.jpg", alt: "Чёрно-белый портрет улыбающегося Александра в костюме", width: 1440, height: 960, className: "center" },
+  { src: "/gallery/dinner-with-guests.jpg", alt: "Александр ведёт вечер в зале с кирпичными стенами", width: 1280, height: 853, className: "center" },
+  { src: "/gallery/host-at-conference.jpg", alt: "Александр с микрофоном и папкой на конференции в Новосибирске", width: 1440, height: 960, className: "center" },
+  { src: "/gallery/host-in-motion.jpg", alt: "Александр в очках и пальто в прыжке между колоннами", width: 960, height: 1440, className: "center" },
+  { src: "/gallery/bride-at-table.jpg", alt: "Чёрно-белый кадр невесты за свадебным столом", width: 1440, height: 960, className: "center" },
+  { src: "/gallery/design-conference.jpg", alt: "Александр выступает на конференции «Грани дизайна»", width: 1440, height: 960, className: "center" },
+  { src: "/gallery/host-window-reflection.jpg", alt: "Чёрно-белый портрет Александра в очках у окна с отражением", width: 960, height: 1440, className: "center" },
+  { src: "/gallery/host-with-bow-tie.jpg", alt: "Александр улыбается и держит галстук-бабочку", width: 1440, height: 960, className: "center" },
+  { src: "/gallery/host-behind-curtain.jpg", alt: "Александр выглядывает из-за занавеса", width: 960, height: 1440, className: "center" },
+  { src: "/gallery/speaker-award.jpg", alt: "Александр рядом со спикером, получившим диплом", width: 1440, height: 960, className: "center" },
+  { src: "/gallery/host-walking-between-columns.jpg", alt: "Чёрно-белый кадр Александра в пальто со спины между колоннами", width: 960, height: 1440, className: "center" },
+  { src: "/gallery/host-on-sofa.jpg", alt: "Александр в белой рубашке сидит на светлом диване", width: 1440, height: 960, className: "center" },
+  { src: "/gallery/expressive-host.jpg", alt: "Чёрно-белый портрет Александра в очках с поднятыми руками", width: 1440, height: 960, className: "center" },
   { src: "/gallery/live-events-01.jpg", alt: "Гости на свадебном мероприятии", className: "center" },
-  { src: "/gallery/live-events-02.jpg", alt: "Александр Залогин ведет мероприятие", className: "center" },
-  { src: "/gallery/live-events-03.jpg", alt: "Гостья участвует в интерактиве", className: "center" },
   { src: "/gallery/live-events-04.jpg", alt: "Александр Залогин с молодоженами", className: "center" },
-  { src: "/gallery/live-events-05.jpg", alt: "Гости поднимают бокалы за столом", className: "center" },
   { src: "/gallery/live-events-06.jpg", alt: "Интерактив с гостями на свадьбе", className: "center" },
   { src: "/gallery/live-events-07.jpg", alt: "Александр проводит интерактив с гостьей", className: "center" },
-  { src: "/gallery/live-events-08.jpg", alt: "Веселый конкурс за праздничным столом", className: "center" },
-  { src: "/gallery/live-events-09.jpg", alt: "Гости аплодируют на мероприятии", className: "center" },
   { src: "/gallery/live-events-10.jpg", alt: "Александр ведет конкурс с гостями", className: "center" },
-  { src: "/gallery/live-events-11.jpg", alt: "Тост гостей за праздничным столом", className: "center" },
-  { src: "/gallery/live-events-12.jpg", alt: "Невеста снимает момент на телефон", className: "center" },
   { src: "/gallery/live-events-14.jpg", alt: "Александр поздравляет молодоженов", className: "center" },
   { src: "/gallery/live-events-15.jpg", alt: "Гость снимает экран во время интерактива", className: "center" },
   { src: "/gallery/live-events-16.jpg", alt: "Александр с микрофоном на мероприятии", className: "center" },
-  { src: "/gallery/live-events-17.jpg", alt: "Александр на сцене с участниками показа", className: "center" },
-  { src: "/gallery/live-events-18.jpg", alt: "Гости позируют на празднике", className: "center" },
-  { src: "/gallery/live-events-19.jpg", alt: "Экран с заданием во время интерактива", className: "center" },
-  { src: "/wedding-main.jpg", alt: "Свадебный вечер", className: "center" },
-  { src: "/event-photo-13.png", alt: "Свадебное фото с гостями на прогулке", className: "center" },
   { src: "/event-photo-14.png", alt: "Гости поднимают бокалы на мероприятии", className: "center" },
   { src: "/10.jpg", alt: "Фото с мероприятия 10", className: "center" },
   { src: "/%D1%84%D0%BE%D1%82%D0%BE7.jpg", alt: "Фото с мероприятия 7", className: "top" },
@@ -165,7 +166,7 @@ export default function HomePage() {
             </div>
 
             <div className={styles.heroPhotoWrap}>
-              <img src="/alexander-zalogin-main-photo.jpg" alt="Александр Залогин" className={styles.heroPhoto} />
+              <img src="/alexander-zalogin-portrait.jpg" alt="Александр Залогин" className={styles.heroPhoto} />
             </div>
 
             <div className={styles.heroDetails}>
@@ -192,6 +193,19 @@ export default function HomePage() {
                 <p>{item.text}</p>
               </article>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className={styles.section}>
+        <div className={styles.container}>
+          <div className={styles.sectionHead}>
+            <p>Визитка</p>
+          </div>
+          <div className={styles.showreelGrid}>
+            <article className={styles.videoWideCard}>
+              <LazyVideo className={styles.wideVideo} src={introVideoSrc} label="Визитка" />
+            </article>
           </div>
         </div>
       </section>
@@ -257,21 +271,6 @@ export default function HomePage() {
       <section className={styles.section}>
         <div className={styles.container}>
           <div className={styles.sectionHead}>
-            <p>Шоурилы</p>
-          </div>
-          <div className={styles.showreelGrid}>
-            {showreels.map((item) => (
-              <article key={item.title} className={styles.videoWideCard}>
-                <LazyVideo className={styles.wideVideo} src={item.src} label={item.title} />
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className={styles.section}>
-        <div className={styles.container}>
-          <div className={styles.sectionHead}>
             <p>Фото с мероприятий</p>
             <h3>Живые эмоции гостей и атмосфера вечера</h3>
           </div>
@@ -288,6 +287,8 @@ export default function HomePage() {
                 <img
                   src={photo.src}
                   alt={photo.alt}
+                  width={photo.width}
+                  height={photo.height}
                   className={`${styles.galleryPhoto} ${styles[photo.className]}`}
                   loading={showAllPhotos ? "eager" : "lazy"}
                   onLoad={() => updatePhotoSpan(index)}
