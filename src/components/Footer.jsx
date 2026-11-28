@@ -1,8 +1,6 @@
 ﻿import { contactLinks } from "../data/contactLinks";
 import styles from "./Footer.module.css";
 
-const instagramUsername = "alex_zalogin_event";
-
 export default function Footer() {
   return (
     <footer className={styles.footer}>
@@ -17,8 +15,8 @@ export default function Footer() {
           <a href={contactLinks.telegramHref} target="_blank" rel="noreferrer">
             Telegram: {contactLinks.telegramHandle}
           </a>
-          <a href={`https://www.instagram.com/${instagramUsername}/`} target="_blank" rel="noreferrer">
-            Нельзяграм: @{instagramUsername}
+          <a href={contactLinks.instagramHref} target="_blank" rel="noreferrer">
+            Нельзяграм: {contactLinks.instagramHandle}
           </a>
         </div>
       </div>
