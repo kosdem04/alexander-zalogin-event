@@ -76,18 +76,27 @@ const results = [
 const clients = ["Лента", "Магнит", "РТС-Тендер", "2ГИС", "Жилфонд", "Gabbiano", "ГК Союз"];
 
 const reviewPhotos = [
-  { src: "/feedbacks/review-story-01.png", alt: "Отзывы Елены о юбилее и Олеси о свадьбе" },
-  { src: "/feedbacks/review-story-02.png", alt: "Благодарность за праздник и отзыв Алины о ведущем мафии" },
-  { src: "/feedbacks/review-story-03.png", alt: "Отзыв о выпускном 9 класса и сообщения Александры" },
-  { src: "/feedbacks/review-story-04.png", alt: "Отзыв о выпускном 9 класса и благодарность Александры после мероприятия" },
-  { src: "/feedbacks/review-story-05.png", alt: "Отзывы Александра Матвеева и Анастасии о выпускных" },
+  { src: "/feedbacks/review-collage-01.png", alt: "Благодарность за праздник и отзыв Алины о ведущем игры «Мафия»" },
+  { src: "/feedbacks/review-collage-02.png", alt: "Отзывы Елены, Марии и Олеси об игре «Мафия»" },
+  { src: "/feedbacks/review-collage-03.png", alt: "Отзывы Екатерины, Юлии и Марины об игре «Мафия»" },
+  { src: "/feedbacks/review-collage-04.png", alt: "Отзыв о выпускном 9 класса и благодарность Александры после мероприятия" },
+  { src: "/feedbacks/review-collage-05.png", alt: "Отзывы Александра Матвеева и Анастасии о выпускных" },
+  { src: "/feedbacks/review-collage-06.png", alt: "Отзывы Елены о юбилее и Олеси о свадьбе" },
+  { src: "/feedbacks/review-collage-07.png", alt: "Отзывы Владислава, Playkids, студии «Прованс» и ИП Купченко о свадьбе и игре «Мафия»" },
 ];
+
+const maxReviewZoom = 4;
+const reviewZoomStep = 0.5;
 
 export default function HomePage() {
   const [showAllPhotos, setShowAllPhotos] = useState(false);
   const [showAllVerticalVideos, setShowAllVerticalVideos] = useState(false);
   const [activeVideoIndex, setActiveVideoIndex] = useState(0);
   const [activeReviewIndex, setActiveReviewIndex] = useState(0);
+  const [previewReview, setPreviewReview] = useState(null);
+  const [reviewZoom, setReviewZoom] = useState(1);
+  const [reviewAspectRatio, setReviewAspectRatio] = useState(9 / 16);
+  const reviewViewerRef = useRef(null);
   const visibleVerticalVideos = showAllVerticalVideos ? verticalVideos : verticalVideos.slice(0, 4);
   const maxVideoIndex = Math.max(0, verticalVideos.length - 3);
   const showVideoCarouselControls = verticalVideos.length > 3;
@@ -145,6 +154,13 @@ export default function HomePage() {
 
   const showNextReview = () => {
     setActiveReviewIndex((prev) => (prev === reviewPhotos.length - 1 ? 0 : prev + 1));
+  };
+
+  const openReview = (reviewPhoto, trigger) => {
+    setPreviewReview(reviewPhoto);
+    setReviewZoom(1);
+    trigger.focus({ preventScroll: true });
+    reviewViewerRef.current.showModal();
   };
 
   const showPrevVideo = () => {
@@ -352,7 +368,16 @@ export default function HomePage() {
                 <div className={styles.reviewsTrack} style={{ transform: `translateX(-${activeReviewIndex * 100}%)` }}>
                   {reviewPhotos.map((reviewPhoto, index) => (
                     <figure key={reviewPhoto.src} className={styles.reviewSlide} aria-hidden={index !== activeReviewIndex}>
-                      <img className={styles.reviewImage} src={reviewPhoto.src} alt={reviewPhoto.alt} loading={index === activeReviewIndex ? "eager" : "lazy"} decoding="async" />
+                      <button
+                        type="button"
+                        className={styles.reviewImageButton}
+                        tabIndex={index === activeReviewIndex ? 0 : -1}
+                        aria-haspopup="dialog"
+                        aria-label={`Увеличить изображение. ${reviewPhoto.alt}`}
+                        onClick={(event) => openReview(reviewPhoto, event.currentTarget)}
+                      >
+                        <img className={styles.reviewImage} src={reviewPhoto.src} alt={reviewPhoto.alt} loading={index === activeReviewIndex ? "eager" : "lazy"} decoding="async" />
+                      </button>
                     </figure>
                   ))}
                 </div>
@@ -377,6 +402,58 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <dialog
+        ref={reviewViewerRef}
+        className={styles.reviewViewer}
+        aria-label="Просмотр отзыва"
+        onClose={() => setPreviewReview(null)}
+      >
+        <div className={styles.reviewViewerToolbar}>
+          <button type="button" aria-label="Закрыть просмотр" onClick={() => reviewViewerRef.current.close()}>
+            ×
+          </button>
+          <div className={styles.reviewViewerZoom} role="group" aria-label="Масштаб изображения">
+            <button
+              type="button"
+              aria-label="Отдалить"
+              disabled={reviewZoom === 1}
+              onClick={() => setReviewZoom((zoom) => Math.max(1, zoom - reviewZoomStep))}
+            >
+              −
+            </button>
+            <button
+              type="button"
+              aria-label="Приблизить"
+              disabled={reviewZoom === maxReviewZoom}
+              onClick={() => setReviewZoom((zoom) => Math.min(maxReviewZoom, zoom + reviewZoomStep))}
+            >
+              +
+            </button>
+          </div>
+        </div>
+        {previewReview && (
+          <div
+            className={styles.reviewViewerViewport}
+            style={{ "--review-zoom": reviewZoom, "--review-aspect-ratio": reviewAspectRatio }}
+            role="region"
+            aria-label="Изображение отзыва"
+            tabIndex={0}
+          >
+            <div className={styles.reviewViewerCanvas}>
+              <img
+                className={styles.reviewViewerImage}
+                src={previewReview.src}
+                alt={previewReview.alt}
+                draggable={false}
+                onLoad={({ currentTarget }) => {
+                  setReviewAspectRatio(currentTarget.naturalWidth / currentTarget.naturalHeight);
+                }}
+              />
+            </div>
+          </div>
+        )}
+      </dialog>
 
       <section id="lead" className={styles.finalCta}>
         <div className={styles.container}>
